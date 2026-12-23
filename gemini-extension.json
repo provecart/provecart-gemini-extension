@@ -1,0 +1,28 @@
+{
+  "name": "provecart-precheck",
+  "version": "1.0.0",
+  "description": "Verify an authorized proposed purchase, booking, reservation, digital-service charge, or invoice before payment with ProveCart.",
+  "contextFileName": "GEMINI.md",
+  "settings": [
+    {
+      "name": "ProveCart API key",
+      "description": "Enter your own authorized ProveCart API key from https://provecart.com/builders. Keep it out of prompts and source control.",
+      "envVar": "PROVECART_API_KEY",
+      "sensitive": true
+    }
+  ],
+  "mcpServers": {
+    "provecart-commerce": {
+      "httpUrl": "https://api.provecart.com/mcp/provecart",
+      "description": "Verification-only checks for orders, bookings, and reservations.",
+      "headers": {"X-API-Key": "${PROVECART_API_KEY}"},
+      "includeTools": ["provecart_check_order", "provecart_check_booking", "provecart_check_reservation"]
+    },
+    "provecart-spending": {
+      "httpUrl": "https://api.provecart.com/mcp/spending",
+      "description": "Verification-only checks for digital-service charges and invoices.",
+      "headers": {"X-API-Key": "${PROVECART_API_KEY}"},
+      "includeTools": ["provecart_check_digital_service", "provecart_check_invoice"]
+    }
+  }
+}
